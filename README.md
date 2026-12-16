@@ -1,12 +1,17 @@
 Netflix / Movie Data Analysis (mymoviedb.csv)
+
 📌 Project Overview
 
 This project performs Exploratory Data Analysis (EDA) on a movie dataset (mymoviedb.csv) containing 9,827 records. The goal of this analysis is to clean, preprocess, and categorize movie attributes—such as release dates, popularity, vote averages, and genres—to uncover key trends and answer specific business/analytical questions about movie performance and audience preferences.
 
 📂 Dataset Information
+
 File Name: mymoviedb.csv
+
 Notebook File: movie_data_analysis.ipynb
+
 Total Entries: 9,827 rows (initially)
+
 Original Columns (9):
 Release_Date (object/str) – Date the movie was released.
 Title (object/str) – Name of the movie.
@@ -17,25 +22,34 @@ Vote_Average (float64) – Average user rating score.
 Original_Language (object/str) – Language in which the movie was originally produced.
 Genre (object/str) – Comma-separated list of genres associated with the movie.
 Poster_Url (object/str) – URL link to the movie poster.
+
+
 🛠️ Data Cleaning & Preprocessing Steps
+
 1. Initial Inspection & Duplicate Check:
 Verified data types and non-null counts using df.info().
 Checked for duplicate rows using df.duplicated().sum().
-2. Column Dropping:
+
+3. Column Dropping:
 Dropped unnecessary columns (Overview, Original_Language, Poster_Url) that were not required for statistical and genre-based analysis.
-3. Date Formatting:
+
+5. Date Formatting:
 Converted Release_Date into datetime format and extracted only the release Year (e.g., 2021, 2022).
-4. Feature Engineering (Categorizing Vote_Average):
+
+7. Feature Engineering (Categorizing Vote_Average):
 Created a custom function categorize_col() using pd.cut() based on descriptive statistical quartiles (min, 25%, 50%, 75%, max).
 Transformed numerical Vote_Average scores into 4 distinct categorical labels:
 not_popular
 below_avg
 avg
 popular
-5. Genre Normalization (Exploding Lists):
+
+9. Genre Normalization (Exploding Lists):
 Split comma-separated strings in the Genre column into lists and exploded the DataFrame so each row represents a single movie-genre pair for accurate frequency distribution.
+
 📊 Exploratory Data Analysis & Visualizations
 Genre Distribution Chart: Plotted a horizontal bar chart (seaborn.catplot / countplot) ordered by frequency to visualize the distribution of all 19 genres across the dataset.
+
 🔍 Key Insights & Conclusions
 
 Q1. What is the most frequent genre in the dataset?

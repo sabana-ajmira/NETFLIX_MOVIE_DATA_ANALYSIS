@@ -1,6 +1,8 @@
 Netflix / Movie Data Analysis (mymoviedb.csv)
 📌 Project Overview
+
 This project performs Exploratory Data Analysis (EDA) on a movie dataset (mymoviedb.csv) containing 9,827 records. The goal of this analysis is to clean, preprocess, and categorize movie attributes—such as release dates, popularity, vote averages, and genres—to uncover key trends and answer specific business/analytical questions about movie performance and audience preferences.
+
 📂 Dataset Information
 File Name: mymoviedb.csv
 Notebook File: movie_data_analysis.ipynb
